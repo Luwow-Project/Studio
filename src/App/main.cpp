@@ -6,7 +6,7 @@
 #include "Package.h"
 #include "Engine.h"
 #include "StaticModules.h"
-#include "getExecutablePath.h"
+#include "ExecutablePath.h"
 
 using Engine = Luwow::Engine::Engine;
 using Package = Luwow::Engine::Package;
@@ -28,10 +28,10 @@ static bool isConfigPath(std::filesystem::path path) {
 }
 
 int main(int argc, char* argv[]) {
-    std::filesystem::path exe_path = getExecutablePath();
+    std::filesystem::path exe_path = Luwow::Engine::getExecutablePath();
     Package package;
     if (!package.load(exe_path.string())) {
-        std::cerr << "Failed to load Luwow Studio. Corrupt binary." << std::endl;
+        std::cerr << "Failed to load Luwow Studio. Expected bundled Luwow app." << std::endl;
         return 1;
     }
 
@@ -45,7 +45,7 @@ int main(int argc, char* argv[]) {
 
     // The config is set before initializing so its DLLs are loaded before the script runs
     if (isConfigPath(scriptPath)) engine.setConfigPath(scriptPath);
-    engine.setStartingArgsCount(1); // Start at index 1 for Luwow Studio
+    engine.setStartingArgsCount(1);
     engine.initialize(argc, argv);
     engine.run();
 

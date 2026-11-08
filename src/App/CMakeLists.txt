@@ -1,14 +1,13 @@
 add_executable(LuwowStudio)
 target_include_directories(LuwowStudio PRIVATE
-    ${LUWOW_STUDIO}
+    ${LUWOW_STUDIO_ROOT}
     ${ENGINE_ROOT}
 )
 target_link_libraries(LuwowStudio PRIVATE
     Luwow.Engine
 )
-set_target_properties(LuwowStudio PROPERTIES OUTPUT_NAME studio)
+set_target_properties(LuwowStudio PROPERTIES OUTPUT_NAME runstudio)
 target_sources(LuwowStudio PRIVATE
-    getExecutablePath.h
     main.cpp
     ${RUN_SCRIPT_ROOT}/StaticModules.h
 )
@@ -25,4 +24,29 @@ endif()
 # Exports the Luau API so runpackage can load module DLLs
 if(COMMAND luwow_enable_module_host)
     luwow_enable_module_host(LuwowStudio)
+endif()
+
+# All the script files which go into making Luwow Studio. Note that main.luau should be last
+set(SCRIPTS
+    ${LUWOW_SCRIPTS_ROOT}/main.luau
+)
+
+set(FINAL_NAME "studio")
+if(WIN32)
+    add_custom_command(
+        TARGET LuwowStudio POST_BUILD
+        COMMAND $<TARGET_FILE:Luwow.Compile>
+            -s ${SCRIPTS}
+            -r $<TARGET_FILE:LuwowStudio>
+            -e $<TARGET_FILE_DIR:LuwowStudio>/${FINAL_NAME}$<TARGET_FILE_SUFFIX:LuwowStudio>
+            -w
+    )
+else()
+    add_custom_command(
+        TARGET LuwowStudio POST_BUILD
+        COMMAND $<TARGET_FILE:Luwow.Compile>
+            -s ${SCRIPTS}
+            -r $<TARGET_FILE:LuwowStudio>
+            -e $<TARGET_FILE_DIR:LuwowStudio>/${FINAL_NAME}$<TARGET_FILE_SUFFIX:LuwowStudio>
+    )
 endif()
