@@ -1,0 +1,23 @@
+{
+    // Launch configurations for VS Code on Mac. Copy this file to .vscode to use.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "(Mac) Debug Launch",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/studio",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "build-debug"
+        },
+        {
+            "name": "(Mac) Release Launch",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/studio",
+            "args": [],
+            "preLaunchTask": "build-release"
+        }    
+    ]
+}

@@ -1,0 +1,62 @@
+{
+	// Launch configurations for VS Code on Mac. Copy this file to .vscode to use.
+    "version": "2.0.0",
+	"tasks": [
+        {
+            "label": "configure-debug",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-B",
+                "build",
+                "-DCMAKE_BUILD_TYPE=Debug",
+                "."
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "configure-release",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-B",
+                "build",
+                "-DCMAKE_BUILD_TYPE=Release",
+                "."
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "build-debug",
+            "type": "shell",
+            "command": "cmake --build ${workspaceFolder}/build --config Debug -j 16",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "silent"
+            },
+            "dependsOn": [
+                "configure-debug"
+            ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "build-release",
+            "type": "shell",
+            "command": "cmake --build ${workspaceFolder}/build --config Release -j 16",
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "presentation": {
+                "reveal": "silent"
+            },
+            "dependsOn": [
+                "configure-release"
+            ],
+            "problemMatcher": "$msCompile"
+        }
+    ]
+}
