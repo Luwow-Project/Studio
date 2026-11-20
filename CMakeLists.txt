@@ -62,11 +62,7 @@ luwow_export_luau_api()
 # Core engine
 add_subdirectory(${ENGINE_ROOT})
 
-# Libraries
-if(WIN32 OR APPLE)
-    add_subdirectory(${GUI_ROOT}/src)
-endif()
-
+add_subdirectory(${GUI_ROOT}/src)
 add_subdirectory(${TASK_ROOT}/src)
 add_subdirectory(${FS_ROOT}/src)
 add_subdirectory(${SIGNAL_ROOT}/src)
