@@ -1,7 +1,7 @@
 local gui = require("@Luwow/gui")
 local fs = require("@Luwow/fs")
 
-local window = gui.createWindow({
+local window = gui.createComponent({
     Title = "Luwow Studio",
     Type = "Window" :: "Window",
     Position = { 0, 0 },
@@ -48,8 +48,8 @@ local menuBar = window:add({
 	},
 })
 
-local fileMenu = menuBar:getChildren()[1]
-local openFile = fileMenu:getChildren()[2]
+local fileMenu = menuBar:getChildren()[1] :: gui.Menu
+local openFile = fileMenu:getChildren()[2] :: gui.MenuItem
 
 local _nameLabel = window:add({
   Type = "TextLabel" :: "TextLabel",
@@ -78,6 +78,16 @@ local notesArea = window:add({
   Size = { 280, 100 },
   Position = { 40, 104 },
 })
+
+local function layout(size: {number})
+	local newWidth = if size[1] - 160 < 1 then 1 else size[1] - 160
+	nameBox.Size = { newWidth, 24 }
+	local newAreaWidth = if size[1] - 80 < 1 then 1 else size[1] - 80
+	local newAreaHeight = if size[2] - 224 < 1 then 1 else size[2] - 224
+	notesArea.Size = { newAreaWidth, newAreaHeight }
+end
+window:bindToPropertyChanged("Size"):Connect(layout)
+layout(window.Size) -- Layout the controls of the window before we show it.
 
 nameBox:bindToPropertyChanged("Text"):Connect(function(text)
   --print("Name changed: " .. text)
