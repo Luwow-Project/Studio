@@ -1,33 +1,30 @@
 local gui = require("@Luwow/gui")
 local fs = require("@Luwow/fs")
+local applicationDialog = require("@App/ApplicationDialog/dialog")
+local utils = require("@App/utils")
 
-local guipod: {gui.Descriptor} = {
+local mainWindow: {gui.Descriptors} = {
 	{ Name = "Window", Type = "Window", Title = "Luwow Studio", Size = { 400, 400 }, },
 	{ Name = "MenuBar", Type = "MenuBar", Parent = "Window", },
 	{ Name = "FileMenu", Type = "Menu", Title = "&File", Parent = "MenuBar", },
 	{ Name = "OpenFile", Type = "MenuItem", Title = "&Open File...", Parent = "FileMenu", },
+	{ Name = "CreateApp", Type = "MenuItem", Title = "&Create Application...", Parent = "FileMenu", },
 	{ Name = "NameLabel", Type = "TextLabel", Text = "Name", Size = { 60, 20 }, Position = { 40, 40 }, Parent = "Window", },
 	{ Name = "NameBox", Type = "TextBox", Text = "", Size = { 200, 24 }, Position = { 110, 38 }, Parent = "Window", },
 	{ Name = "ContentsLabel", Type = "TextLabel", Text = "Contents",  Size = { 60, 20 },  Position = { 40, 80 }, Parent = "Window", },
 	{ Name = "ContentsArea", Type = "TextArea", Text = "", Size = { 280, 100 }, Position = { 40, 104 }, Parent = "Window", },
 }
-
-local controls = {gui.Control}
-for i, descriptor: any in ipairs(guipod) do
-	local name = descriptor.Name or ""
-	if descriptor.Type == "Window" then
-		controls[name] = gui.createComponent(descriptor)
-	else
-		-- Validate parent for non-window control is specified and exists
-		if descriptor.Parent == nil or typeof(descriptor.Parent) ~= "string" then
-			error("Parent not specified for non-window control " .. descriptor.Name)
-		end
-		if controls[descriptor.Parent] == nil then
-			error("Parent: " .. descriptor.Parent .. " not found while trying to create " .. name)
-		end
-		controls[name] = controls[descriptor.Parent]:add(descriptor)
-	end
-end
+local controls = utils.createControls(mainWindow) :: {
+	Window: gui.Window,
+	MenuBar: gui.MenuBar,
+	FileMenu: gui.Menu,
+	OpenFile: gui.MenuItem,
+	CreateApp: gui.MenuItem,
+	NameLabel: gui.TextLabel,
+	NameBox: gui.TextBox,
+	ContentsLabel: gui.TextLabel,
+	ContentsArea: gui.TextArea,
+}
 
 function dump(control: gui.Control, level: number?)
 	if control == nil then return end
@@ -73,6 +70,10 @@ controls.OpenFile.OnSelected:Connect(function()
 	else
 		print("Open file cancelled")
 	end
+end)
+
+controls.CreateApp.OnSelected:Connect(function()
+	applicationDialog.createApplicationDialog():show()
 end)
 
 controls.Window:show()

@@ -5,7 +5,8 @@ return {
         languagemode = "strict",
         aliases = {
             -- This is relative to the directory where .config.luau is located.
-            Luwow = "./build/generated/types"
+            Luwow = "./build/generated/types",
+            App = "./src/scripts"
         },
         -- This is used by the compiler to find the libraries when packed.
         -- It is ignored if you bundle static libraries into your binary.
